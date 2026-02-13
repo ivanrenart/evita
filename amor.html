@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Evita te amo ❤️</title>
+
+<style>
+
+/* ===== FONDO OSCURO ELEGANTE ===== */
+
+body{
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:url("imagen.jpg") center/cover fixed;
+    overflow:hidden;
+}
+
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle, rgba(0,0,0,0.3), rgba(0,0,0,0.9));
+}
+
+/* ===== TITULO ===== */
+
+#titulo{
+    position:absolute;
+    top:30px;
+    width:100%;
+    text-align:center;
+    font-size:48px;
+    color:#ff2a6d;
+    text-shadow:0 0 20px #ff2a6d;
+    z-index:2;
+}
+
+/* ===== CONTADOR ===== */
+
+#contador{
+    position:absolute;
+    bottom:20px;
+    width:100%;
+    text-align:center;
+    font-size:28px;
+    color:#ff4da6;
+    font-weight:bold;
+    z-index:2;
+}
+
+/* ===== ARBOL ===== */
+
+#tree{
+    position:absolute;
+    right:200px;
+    bottom:0;
+    width:300px;
+    height:500px;
+    z-index:2;
+}
+
+/* TRONCO REALISTA */
+
+.trunk{
+    position:absolute;
+    bottom:0;
+    left:145px;
+    width:22px;
+    height:380px;
+    background:linear-gradient(to right,#2d1b10,#6b4128,#2d1b10);
+    border-radius:10px;
+}
+
+/* RAMAS */
+
+.branch{
+    position:absolute;
+    height:4px;
+    background:#6b4128;
+    transform-origin:left;
+}
+
+.b1{bottom:280px;left:155px;width:80px;transform:rotate(-35deg);}
+.b2{bottom:240px;left:155px;width:80px;transform:rotate(35deg);}
+.b3{bottom:200px;left:155px;width:70px;transform:rotate(-30deg);}
+.b4{bottom:160px;left:155px;width:70px;transform:rotate(30deg);}
+
+/* HOJAS CORAZONES */
+
+.leaf{
+    position:absolute;
+    width:14px;
+    height:14px;
+    background:#ff3366;
+    transform:rotate(45deg) scale(0);
+    animation:leafGrow 0.4s forwards;
+}
+
+.leaf::before,
+.leaf::after{
+    content:"";
+    width:14px;
+    height:14px;
+    background:#ff3366;
+    border-radius:50%;
+    position:absolute;
+}
+
+.leaf::before{top:-7px;}
+.leaf::after{left:-7px;}
+
+@keyframes leafGrow{
+    to{transform:rotate(45deg) scale(1);}
+}
+
+/* CORAZONES FLOTANTES */
+
+.floating{
+    position:absolute;
+    width:16px;
+    height:16px;
+    background:#ff4d88;
+    transform:rotate(45deg);
+    animation:floatUp linear forwards;
+}
+
+.floating::before,
+.floating::after{
+    content:"";
+    width:16px;
+    height:16px;
+    background:#ff4d88;
+    border-radius:50%;
+    position:absolute;
+}
+
+.floating::before{top:-8px;}
+.floating::after{left:-8px;}
+
+@keyframes floatUp{
+    from{bottom:-20px;opacity:1;}
+    to{bottom:100%;opacity:0;}
+}
+
+/* CARTA */
+
+#carta{
+    position:absolute;
+    left:100px;
+    top:50%;
+    transform:translateY(-50%);
+    width:420px;
+    background:rgba(255,192,203,0.95);
+    padding:30px;
+    border-radius:15px;
+    font-size:22px;
+    color:#880e4f;
+    z-index:2;
+}
+
+</style>
+</head>
+<body>
+
+<!-- MUSICA AUTO -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/LGoc8ZDJ3po?autoplay=1&loop=1&playlist=LGoc8ZDJ3po&controls=0">
+</iframe>
+
+<div id="titulo">Feliz San Valentín Evita ❤️</div>
+
+<div id="tree">
+
+<div class="trunk"></div>
+
+<div class="branch b1"></div>
+<div class="branch b2"></div>
+<div class="branch b3"></div>
+<div class="branch b4"></div>
+
+</div>
+
+<div id="carta"></div>
+<div id="contador"></div>
+
+<script>
+
+/* ===== CONTADOR ULTRA PRECISO ===== */
+
+const inicio=new Date("2022-02-26T00:00:00");
+
+function updateCounter(){
+
+const now=new Date();
+
+let diff=now-inicio;
+
+let seconds=Math.floor(diff/1000)%60;
+let minutes=Math.floor(diff/60000)%60;
+let hours=Math.floor(diff/3600000)%24;
+let days=Math.floor(diff/86400000);
+
+let years=Math.floor(days/365);
+days%=365;
+
+let months=Math.floor(days/30);
+days%=30;
+
+contador.innerHTML=
+`${years} años ${months} meses ${days} días `
++`${hours}h ${minutes}m ${seconds}s ❤️`;
+
+requestAnimationFrame(updateCounter);
+
+}
+
+updateCounter();
+
+
+/* ===== GENERAR COPA REALISTA ===== */
+
+const tree=document.getElementById("tree");
+
+function createLeaf(){
+
+const leaf=document.createElement("div");
+
+leaf.className="leaf";
+
+/* forma redondeada real */
+const angle=Math.random()*Math.PI;
+const radius=80+Math.random()*60;
+
+const x=150+Math.cos(angle)*radius;
+const y=300+Math.sin(angle)*radius;
+
+leaf.style.left=x+"px";
+leaf.style.bottom=y+"px";
+
+tree.appendChild(leaf);
+
+}
+
+setInterval(createLeaf,80);
+
+
+/* ===== CORAZONES FLOTANTES ===== */
+
+setInterval(()=>{
+
+const heart=document.createElement("div");
+
+heart.className="floating";
+
+heart.style.left=Math.random()*window.innerWidth+"px";
+
+heart.style.animationDuration=(4+Math.random()*3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),7000);
+
+},250);
+
+
+/* ===== CARTA ===== */
+
+const text=`Feliz San Valentin Evita,
+
+llevo enamorado de ti desde ese 26 de febrero de 2022,
+
+hoy es un dia que lo sigo estando y cada dia mas,
+
+cuando quieras ver desde cuando estoy enamorado de ti solo entra a esta pagina,
+
+te amo,
+
+Feliz San valentin ❤️`;
+
+let i=0;
+
+function write(){
+
+if(i<text.length){
+
+carta.innerHTML+=text[i];
+
+i++;
+
+setTimeout(write,35);
